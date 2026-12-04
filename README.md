@@ -5,7 +5,7 @@
       - file, You can obtain one at http://mozilla.org/MPL/2.0/.
       -->
    <!-- TODO: Get a job -->
-   <img src="./src/assets/images/icon2.png" width="100px" height="100px" style="border-radius: 30%" align="left">
+   <img src="https://github.com/luxjson/luxjson.github.io/blob/main/src/assets/images/icon2.png?raw=true" width="100px" height="100px" style="border-radius: 30%" align="left">
    
    ### `API`
    
