@@ -16,7 +16,7 @@
    **luxjson** - My personal API.
    
    <div flex="true">
-     <a href="https://luxjson.github.io">
+     <a href="https://api.luxjson.is-a.dev">
        Check Out
      </a>
      •
