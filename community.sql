@@ -25,7 +25,19 @@ CREATE TABLE IF NOT EXISTS community_likes (
 );
 CREATE TABLE IF NOT EXISTS community_reports (
  id SERIAL PRIMARY KEY, post_id INTEGER NOT NULL REFERENCES community_posts(id) ON DELETE CASCADE,
- reporter_user_id INTEGER REFERENCES community_users(id) ON DELETE SET NULL,
- reporter_admin_id INTEGER REFERENCES admins(id) ON DELETE SET NULL, reason TEXT, created_at TIMESTAMPTZ DEFAULT NOW(),
+ reporter_user_id INTEGER REFERENCES community_users(id) ON DELETE CASCADE,
+ reporter_admin_id INTEGER REFERENCES admins(id) ON DELETE CASCADE, reason TEXT, created_at TIMESTAMPTZ DEFAULT NOW(),
  CONSTRAINT chk_reporter CHECK((reporter_user_id IS NOT NULL AND reporter_admin_id IS NULL) OR (reporter_admin_id IS NOT NULL AND reporter_user_id IS NULL))
 );
+
+-- Keep existing installations consistent with chk_reporter when a reporter is deleted.
+ALTER TABLE community_reports
+ DROP CONSTRAINT IF EXISTS community_reports_reporter_user_id_fkey;
+ALTER TABLE community_reports
+ ADD CONSTRAINT community_reports_reporter_user_id_fkey
+ FOREIGN KEY (reporter_user_id) REFERENCES community_users(id) ON DELETE CASCADE;
+ALTER TABLE community_reports
+ DROP CONSTRAINT IF EXISTS community_reports_reporter_admin_id_fkey;
+ALTER TABLE community_reports
+ ADD CONSTRAINT community_reports_reporter_admin_id_fkey
+ FOREIGN KEY (reporter_admin_id) REFERENCES admins(id) ON DELETE CASCADE;
