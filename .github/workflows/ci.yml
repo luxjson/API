@@ -2,7 +2,7 @@ name: API Verification
 
 on:
   push:
-    branches: [main, security/layered-api-hardening-20261028, audit/api-flow-hardening-20261029]
+    branches: [main]
   pull_request:
   workflow_dispatch:
 
