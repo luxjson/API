@@ -1,0 +1,36 @@
+name: Refresh API security lockfile
+
+on:
+  push:
+    branches: [audit/api-dependency-security-20261207]
+
+permissions:
+  contents: write
+
+jobs:
+  refresh-and-verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: audit/api-dependency-security-20261207
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Regenerate dependency lockfile
+        run: npm install --package-lock-only --ignore-scripts --no-audit
+      - name: Commit updated lockfile to audit branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if ! git diff --quiet -- package-lock.json; then
+            git add package-lock.json
+            git commit -m "chore(api): refresh security dependency lockfile"
+            git push origin HEAD:audit/api-dependency-security-20261207
+          fi
+      - name: Reinstall from lockfile
+        run: npm ci
+      - name: Verify dependency security
+        run: npm audit --audit-level=low
+      - run: npm test
+      - run: npm run check
