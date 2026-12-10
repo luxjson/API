@@ -40,13 +40,14 @@ test("API app boots and serves the expected public surfaces securely", async (t)
   assert.equal(root.status, 200);
   assert.match(root.headers.get("content-security-policy") || "", /script-src 'self'/);
   assert.equal(root.headers.get("x-powered-by"), null);
-  assert.match(await root.text(), /LUXJSON API/);
+  assert.match(await root.text(), /luxjson API/);
 
   const specResponse = await fetch(`${baseUrl}/swagger.json`);
   assert.equal(specResponse.status, 200);
   assert.equal(specResponse.headers.get("cache-control"), "no-store");
   const spec = await specResponse.json();
   assert.equal(spec.openapi, "3.0.3");
+  assert.equal(spec.info.title, "luxjson API");
   assert.equal(spec.servers[0].url, "https://api.luxjson.is-a.dev");
   assert.ok(spec.paths && Object.keys(spec.paths).length >= 15, "OpenAPI spec must document the API routes");
   assert.ok(spec.paths["/api/blog/posts"], "Blog list/create contract must be documented");
