@@ -1,6 +1,6 @@
 "use strict";
 
-console.info(`[runtime] LUXJSON API Node.js ${process.version}`);
+console.info(`[runtime] luxjson API Node.js ${process.version}`);
 
 const { randomBytes } = require("node:crypto");
 const path = require("node:path");
@@ -36,7 +36,7 @@ function getScalarApiReferenceHandler(nonce) {
     apiReference({
       url: "/swagger.json",
       theme: "purple",
-      pageTitle: "API Documentation | LUXJSON",
+      pageTitle: "API Documentation | luxjson",
       favicon: "https://luxjson.is-a.dev/favicon.ico",
       showDeveloperTools: "never",
       hideVersion: true,
@@ -207,7 +207,7 @@ function createApp() {
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>LUXJSON API</title>
+    <title>luxjson API</title>
     <link rel="icon" href="https://luxjson.is-a.dev/favicon.ico">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,400,500,600,700&display=swap">
     <link rel="stylesheet" href="/style.css">
@@ -216,7 +216,7 @@ function createApp() {
   <body>
     <main class="container">
       <section class="card">
-        <img src="https://luxjson.is-a.dev/favicon.png" class="avatar" alt="LUXJSON">
+        <img src="https://luxjson.is-a.dev/favicon.png" class="avatar" alt="luxjson">
         <p>API running in <strong>${env.isProduction ? "production" : "development"} mode</strong>.</p>
         <a class="btn" href="/docs">View documentation</a>
       </section>
