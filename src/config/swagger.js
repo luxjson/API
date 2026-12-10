@@ -34,9 +34,9 @@ const options = {
   definition: {
     openapi: "3.0.3",
     info: {
-      title: "LUXJSON API",
+      title: "luxjson API",
       version: "1.1.0",
-      description: "API for the LUXJSON portfolio, blog, and community.",
+      description: "API for the luxjson portfolio, blog, and community.",
     },
     servers: [
       {
